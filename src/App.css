@@ -1,0 +1,478 @@
+/* Basic styling for the AquaLens app */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #134e4a 100%);
+  min-height: 100vh;
+}
+
+.aqua-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #134e4a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.aqua-bg-element {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.1;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.aqua-bg-element:nth-child(1) {
+  top: 5rem;
+  left: 2.5rem;
+  width: 18rem;
+  height: 18rem;
+  background: #06b6d4;
+}
+
+.aqua-bg-element:nth-child(2) {
+  bottom: 5rem;
+  right: 2.5rem;
+  width: 24rem;
+  height: 24rem;
+  background: #14b8a6;
+  animation-delay: 1s;
+}
+
+.aqua-bg-element:nth-child(3) {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rem;
+  height: 20rem;
+  background: #3b82f6;
+  animation-delay: 0.5s;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.2; }
+}
+
+.aqua-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.aqua-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.aqua-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.aqua-logo {
+  background: linear-gradient(90deg, #22d3ee, #14b8a6);
+  padding: 1rem;
+  border-radius: 50%;
+  box-shadow: 0 25px 50px rgba(34, 211, 238, 0.25);
+}
+
+.aqua-title {
+  font-size: 3.75rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #22d3ee, #5eead4, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.aqua-subtitle {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.aqua-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .aqua-main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.aqua-card {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.aqua-card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.aqua-card-title svg {
+  color: #22d3ee;
+  margin-right: 0.75rem;
+}
+
+.aqua-upload-zone {
+  border: 2px dashed #475569;
+  border-radius: 1rem;
+  padding: 3rem;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+.aqua-upload-zone:hover {
+  border-color: #22d3ee;
+}
+
+.aqua-upload-icon {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), rgba(20, 184, 166, 0.2));
+  padding: 1.5rem;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aqua-upload-text {
+  font-size: 1.125rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.aqua-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .aqua-buttons {
+    flex-direction: row;
+  }
+}
+
+.aqua-button {
+  background: linear-gradient(90deg, #06b6d4, #14b8a6);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  transform: translateZ(0);
+  box-shadow: 0 10px 25px rgba(6, 182, 212, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.aqua-button:hover {
+  background: linear-gradient(90deg, #0891b2, #0d9488);
+  transform: scale(1.05);
+}
+
+.aqua-button:disabled {
+  background: linear-gradient(90deg, #475569, #475569);
+  box-shadow: none;
+  transform: scale(1);
+  cursor: not-allowed;
+}
+
+.aqua-button-secondary {
+  background: #334155;
+  border: 1px solid #475569;
+  box-shadow: none;
+}
+
+.aqua-button-secondary:hover {
+  background: #475569;
+}
+
+.aqua-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.5rem;
+}
+
+.aqua-image-preview {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.aqua-image-preview img {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+}
+
+.aqua-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.2), transparent);
+}
+
+.aqua-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.aqua-controls .aqua-button {
+  flex: 1;
+  padding: 1rem 1.5rem;
+}
+
+.aqua-empty-state, .aqua-loading-state {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.aqua-state-icon {
+  background: linear-gradient(90deg, rgba(71, 85, 105, 0.5), rgba(100, 116, 139, 0.5));
+  padding: 1.5rem;
+  border-radius: 50%;
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aqua-state-icon.loading {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), rgba(20, 184, 166, 0.2));
+}
+
+.aqua-state-icon svg {
+  width: 2rem;
+  height: 2rem;
+  color: #94a3b8;
+}
+
+.aqua-state-icon.loading svg {
+  color: #22d3ee;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.aqua-state-text {
+  color: #cbd5e1;
+}
+
+.aqua-loading-state .aqua-state-text {
+  color: #cbd5e1;
+  margin-bottom: 0.5rem;
+}
+
+.aqua-loading-subtext {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.aqua-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.aqua-status-card {
+  background: linear-gradient(90deg, rgba(71, 85, 105, 0.5), rgba(100, 116, 139, 0.5));
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(100, 116, 139, 0.5);
+}
+
+.aqua-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.aqua-status-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: white;
+}
+
+.aqua-status-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.aqua-status-value.balanced {
+  color: #34d399;
+}
+
+.aqua-status-value.warning {
+  color: #facc15;
+}
+
+.aqua-status-value.critical {
+  color: #f87171;
+}
+
+.aqua-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .aqua-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.aqua-metric {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(34, 211, 238, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.aqua-metric.chlorine {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(34, 197, 94, 0.1));
+  border-color: rgba(20, 184, 166, 0.2);
+}
+
+.aqua-metric.alkalinity {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.aqua-metric-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.aqua-metric.ph .aqua-metric-label {
+  color: #93c5fd;
+}
+
+.aqua-metric.chlorine .aqua-metric-label {
+  color: #5eead4;
+}
+
+.aqua-metric.alkalinity .aqua-metric-label {
+  color: #c4b5fd;
+}
+
+.aqua-metric-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.aqua-metric-range {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+}
+
+.aqua-recommendations {
+  background: linear-gradient(90deg, rgba(71, 85, 105, 0.5), rgba(100, 116, 139, 0.5));
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(100, 116, 139, 0.5);
+}
+
+.aqua-recommendations-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.aqua-recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.aqua-recommendation {
+  display: flex;
+  align-items: flex-start;
+}
+
+.aqua-recommendation svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #34d399;
+  margin-right: 0.75rem;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.aqua-recommendation-text {
+  color: #cbd5e1;
+}
+
+.aqua-footer {
+  text-align: center;
+  margin-top: 4rem;
+  color: #94a3b8;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+/* Status icon colors */
+.status-icon.balanced {
+  color: #34d399;
+}
+
+.status-icon.warning {
+  color: #facc15;
+}
+
+.status-icon.critical {
+  color: #f87171;
+}
+
+.status-icon.default {
+  color: #22d3ee;
+}
